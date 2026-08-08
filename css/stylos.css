@@ -1,5 +1,9 @@
 /* ===== RESET & BASE ===== */
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
 
 :root {
   --red: #cc0000;
@@ -156,50 +160,107 @@ img { max-width: 100%; display: block; }
 .header__nav a:hover { color: var(--red); border-color: var(--red); }
 .nav-highlight { color: var(--red) !important; }
 
-/* ===== HERO ===== */
+/* ===== HERO BANNER ===== */
 .hero {
   max-width: 1300px;
   margin: 24px auto 0;
   padding: 0 20px;
 }
+
 .hero__slide {
   position: relative;
   background: linear-gradient(120deg, #101820 0%, #1c2733 55%, #2b3948 100%);
   border-radius: 8px;
-  min-height: 300px;
+  min-height: 320px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   overflow: hidden;
+  padding: 0 40px;
 }
-.hero__content { padding: 48px 56px; color: var(--white); max-width: 480px; z-index: 2; }
-.hero__eyebrow { font-size: 12px; letter-spacing: 1px; font-weight: 700; color: var(--red); margin-bottom: 10px; }
-.hero__content h1 { font-size: 30px; line-height: 1.25; margin-bottom: 24px; font-weight: 700; }
 
+/* MARCA DE AGUA DEL LOGO EN EL FONDO DEL HERO */
+.hero__slide {
+  position: relative;
+  min-height: 320px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  
+  /* Carga la imagen con tu logo real integrado */
+  background-image: url('/imagenes/Code_Generated_Image.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Limpia pseudo-elementos previos si los tenías */
+.hero__slide::before {
+  content: none;
+}
+
+.hero__content { 
+  padding: 48px 20px; 
+  color: var(--white); 
+  max-width: 520px; 
+  z-index: 2; 
+}
+
+.hero__eyebrow { 
+  font-size: 12px; 
+  letter-spacing: 1px; 
+  font-weight: 700; 
+  color: var(--red); 
+  margin-bottom: 10px; 
+}
+
+.hero__content h1 { 
+  font-size: 32px; 
+  line-height: 1.25; 
+  margin-bottom: 24px; 
+  font-weight: 700; 
+}
+
+/* CÍRCULO CON EFECTO GLOW / BRILLO */
 .hero__badge {
-  position: absolute;
-  right: 60px; top: 50%;
-  transform: translateY(-50%);
-  width: 110px; height: 110px;
+  position: relative;
+  z-index: 2;
+  width: 120px; 
+  height: 120px;
   background: var(--red);
   border-radius: 50%;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
+  display: flex; 
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center;
   color: var(--white);
-  box-shadow: 0 8px 24px rgba(204,0,0,.4);
+  box-shadow: 0 0 35px 8px rgba(204, 0, 0, 0.5); /* Efecto de luz roja */
+  flex-shrink: 0;
 }
-.hero__badge span { font-size: 12px; }
-.hero__badge strong { font-size: 26px; }
+
+.hero__badge span { font-size: 12px; font-weight: 500; }
+.hero__badge strong { font-size: 28px; font-weight: 800; line-height: 1; }
 
 .hero__controls {
-  display: flex; align-items: center; justify-content: center; gap: 16px;
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 16px;
   padding: 14px 0;
 }
+
 .hero__arrow {
-  width: 32px; height: 32px;
+  width: 32px; 
+  height: 32px;
   border-radius: 50%;
   background: var(--gray-100);
   font-size: 18px;
-  display: flex; align-items: center; justify-content: center;
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
   color: var(--gray-700);
 }
 .hero__arrow:hover { background: var(--gray-200); }
@@ -207,9 +268,15 @@ img { max-width: 100%; display: block; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gray-200); }
 .dot.active { background: var(--red); }
 .hero__pause {
-  width: 28px; height: 28px; border-radius: 50%;
-  background: var(--gray-100); font-size: 10px; color: var(--gray-700);
-  display: flex; align-items: center; justify-content: center;
+  width: 28px; 
+  height: 28px; 
+  border-radius: 50%;
+  background: var(--gray-100); 
+  font-size: 10px; 
+  color: var(--gray-700);
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
 }
 .hero__pause:hover { background: var(--gray-200); }
 
@@ -222,26 +289,66 @@ img { max-width: 100%; display: block; }
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
+
 .promo-card {
-  background: var(--gray-100);
-  border-radius: 8px;
+  background: #f4f5f7;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 24px 28px;
-  gap: 16px;
+  padding: 2.5rem 3rem;
+  position: relative;
+  overflow: hidden;
+  min-height: 250px;
 }
-.promo-card__text h3 { font-size: 17px; margin-bottom: 8px; }
+
+.promo-card__text {
+  max-width: 50%;
+  z-index: 2;
+}
+
+.promo-card__text h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
 .promo-card__text h3 span { color: var(--red); }
-.promo-card__text p { font-size: 13px; color: var(--gray-700); margin-bottom: 12px; max-width: 320px; }
-.link-arrow { font-weight: 700; font-size: 13px; color: var(--dark); }
+
+.promo-card__text p {
+  font-size: 0.95rem;
+  color: #4b5563;
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: #111827;
+  text-decoration: none;
+  gap: 0.5rem;
+  transition: color 0.15s ease;
+}
+
 .link-arrow:hover { color: var(--red); }
 
-.promo-card__icon {
-  width: 80px; height: 80px;
-  flex-shrink: 0;
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--gray-200), var(--gray-400));
+.promo-card__media {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.promo-card__img {
+  width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  object-position: right center;
 }
 
 /* ===== SECTIONS ===== */
@@ -383,9 +490,40 @@ img { max-width: 100%; display: block; }
   .header__main { flex-wrap: wrap; }
   .search-form { order: 3; max-width: 100%; }
   .header__nav { flex-wrap: wrap; gap: 14px; }
+  
+  /* Hero Responsive */
+  .hero__slide {
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 20px;
+    text-align: center;
+  }
+  .hero__content { padding: 0 0 20px 0; max-width: 100%; }
   .hero__content h1 { font-size: 22px; }
-  .hero__badge { width: 80px; height: 80px; right: 20px; }
-  .hero__badge strong { font-size: 18px; }
+  .hero__badge { width: 90px; height: 90px; margin-top: 10px; }
+  .hero__badge strong { font-size: 20px; }
+  .hero__slide::before { width: 350px; height: 350px; left: 50%; }
+
+  /* Promo Cards Responsive */
+  .promo-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+  }
+  .promo-card__text,
+  .promo-card__media {
+    max-width: 100%;
+    width: 100%;
+  }
+  .promo-card__media {
+    margin-top: 1.5rem;
+    justify-content: center;
+  }
+  .promo-card__img {
+    max-height: 180px;
+    object-position: center;
+  }
+
   .product-grid { grid-template-columns: repeat(2, 1fr); }
   .brand-grid { grid-template-columns: repeat(2, 1fr); }
   .category-grid { grid-template-columns: repeat(2, 1fr); }
